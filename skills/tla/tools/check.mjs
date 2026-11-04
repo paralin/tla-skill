@@ -219,8 +219,10 @@ const usage = `usage: tla [-json] [-workers N] [path...]
 Checks every TLA+ spec with a .cfg beside it under each path (default: the
 working directory), then each mutant in Foo.mutants.json, which must break a
 rule. Prints state counts for every model and the shortest trace to each broken
-rule. Exits 1 when a model fails or a mutant survives, and 2 when no model is
-found or the arguments are wrong.`
+rule. Exits 1 when a model fails or a mutant survives, and 2 when the
+arguments are wrong, such as a missing path or a spec file with no config
+beside it. A directory with no models passes, so the check can be set up
+before the first spec.`
 
 async function main(argv) {
   let json = false
@@ -244,7 +246,9 @@ async function main(argv) {
   let failed = 0
   for (const target of paths.length ? paths : ['.']) {
     const seen = new Set()
+    let found = 0
     for (const m of findModels(target)) {
+      found++
       models++
       const source = fs.readFileSync(m.spec, 'utf8')
       const r = await run(m.spec, source, m.config, workers)
@@ -268,8 +272,9 @@ async function main(argv) {
         if (!expected(mr, mutant.expect)) failed++
       }
     }
+    if (found === 0 && fs.statSync(target).isFile())
+      return fail(`${target} has no Foo.cfg beside its Foo.tla`)
   }
-  if (models === 0) return fail('no models found: a model is a Foo.cfg beside a Foo.tla')
   if (!json) console.log(`${models} model(s), ${failed} failure(s)`)
   return failed ? 1 : 0
 }

@@ -157,7 +157,9 @@ working directory when given none.
   different rule, or no longer matches the spec fails the run.
 - `-workers N` searches in parallel on a large model.
 - The exit code is 0 when everything passes, 1 when a model fails or a mutant
-  survives, and 2 when no model is found or the arguments are wrong.
+  survives, and 2 when the arguments are wrong, such as a missing path or a
+  spec file with no config beside it. A directory with no models passes, so
+  `check:tla` can be set up before the first spec.
 
 To run it in your own repository, copy `skills/tla/tools/` to a path such as
 `tools/tla/`, ignore its `node_modules/`, and add a check:
