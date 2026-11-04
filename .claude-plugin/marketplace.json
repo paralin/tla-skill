@@ -1,0 +1,15 @@
+{
+  "name": "tla-skill",
+  "description": "The tla skill: model your whole program in TLA+ beside the code, checked by tla-ts.",
+  "owner": {
+    "name": "Christian Stewart",
+    "email": "christian@cjs.zip"
+  },
+  "plugins": [
+    {
+      "name": "tla",
+      "source": "./",
+      "description": "Model your whole program in TLA+, with each spec beside the code it describes, checked by tla-ts. Then simplify the spec and the code together."
+    }
+  ]
+}

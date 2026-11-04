@@ -1,0 +1,17 @@
+{
+  "name": "tla",
+  "displayName": "TLA+ beside the code",
+  "version": "0.1.0",
+  "description": "Model your whole program in TLA+, with each spec beside the code it describes, checked by tla-ts. Then simplify the spec and the code together.",
+  "author": {
+    "name": "Christian Stewart",
+    "email": "christian@cjs.zip"
+  },
+  "homepage": "https://github.com/paralin/tla-skill",
+  "repository": "https://github.com/paralin/tla-skill",
+  "license": "MIT",
+  "keywords": ["tla", "tla+", "tla-ts", "model-checking", "formal-verification", "concurrency", "state-machines"],
+  "category": "developer-tools",
+  "tags": ["verification", "concurrency", "design"],
+  "skills": "./skills/"
+}
