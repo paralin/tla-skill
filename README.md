@@ -30,7 +30,7 @@ It needs Node 20 or later, or Bun. It does not need Java or TLC.
   it is, finds a design with fewer states in the model, checks it against the
   same promises, confirms that real primitives can enforce each step, builds
   it, and deletes what it displaces. Then it runs the next pass.
-- **Proves its guards are load bearing.** Each check, recheck, signal or lock
+- **Proves each guard is needed.** Each check, recheck, signal or lock
   the code relies on gets a mutant: the spec with that guard removed, which
   must break a rule. A mutant that survives means either the spec misses
   something or the guard is dead code.
@@ -58,7 +58,7 @@ skills/tla/
     worker.go                      a Go job queue
     Worker.tla, Worker.cfg         its spec and default model, beside it
     WorkerApi.tla                  the interface the Worker refines
-    Worker.mutants.json            four guards, each shown load bearing
+    Worker.mutants.json            four guards, each shown necessary
 ```
 
 ## Install
